@@ -1,6 +1,6 @@
 # @interop/pws-conformance-suite Changelog
 
-## 0.40.1 - TBD
+## 0.40.1 - 2026-12-12
 
 ### Fixed
 
