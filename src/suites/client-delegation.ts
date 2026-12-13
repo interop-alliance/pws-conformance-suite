@@ -83,7 +83,7 @@ export const clientDelegation: Suite<State> = {
         const space = await newSpace('Shared Space')
         const zcap = await space.grant({ to: bob.did, actions: ['GET'] })
 
-        const handle = bob.pws.fromCapability(zcap)
+        const handle = await bob.pws.fromCapability(zcap)
         assert.ok(handle instanceof Space)
         const description = await handle.describe()
         assert.equal(description?.name, 'Shared Space')
@@ -111,7 +111,7 @@ export const clientDelegation: Suite<State> = {
         })
         assert.deepStrictEqual(zcap.allowedAction, ['GET'])
 
-        const handle = bob.pws.fromCapability(zcap)
+        const handle = await bob.pws.fromCapability(zcap)
         assert.ok(handle instanceof Resource)
         assert.equal(((await handle.get()) as any).secret, 'value')
 

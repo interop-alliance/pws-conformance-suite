@@ -208,7 +208,7 @@ export const encryptionDescriptorApi: Suite<State> = {
           .collection('vault')
           .grant({ to: bob.did, actions: ['GET'] })
 
-        const handle = bob.pws.fromCapability(zcap)
+        const handle = await bob.pws.fromCapability(zcap)
         assert.ok(handle instanceof Collection)
         const metadata = (await handle.describe()) as any
         assert.deepStrictEqual(metadata.encryption, { scheme: 'edv' })

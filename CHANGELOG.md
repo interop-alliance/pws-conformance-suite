@@ -1,5 +1,13 @@
 # @interop/pws-conformance-suite Changelog
 
+## 0.40.1 - TBD
+
+### Fixed
+
+- The `client-delegation` and `encryption-descriptor-api` suites await
+  `fromCapability()`, which is async as of `@interop/pws-client` 0.112.0. Three
+  cases failed against that client version.
+
 ## 0.40.0 - 2026-11-24
 
 ### Added
